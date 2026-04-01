@@ -1,0 +1,5 @@
+.env
+
+# Generated at deploy time from *.template files — never commit
+config/filer.toml
+config/s3.json
