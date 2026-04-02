@@ -9,8 +9,8 @@ createTable = """
 		PRIMARY KEY (dirhash, name)
 	);
 """
-hostname = "db"
-port     = 5432
+hostname = "pgbouncer"
+port     = 6432
 username = "seaweedfs"
 password = "${SEAWEED_DB_PASSWORD}"
 database = "seaweed_metadata"

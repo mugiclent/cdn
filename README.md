@@ -21,9 +21,9 @@ cdn-init         — one-shot: creates bucket + CORS (runs then exits)
 Nginx proxies `cdn.katisha.online` → `cdn:8333`. No S3 port is exposed
 directly to the host.
 
-The filer stores file metadata in the shared `db` postgres container
-(on `katisha-net`) in a dedicated `seaweed_metadata` database. File content
-lives in the `seaweed-volume` named volume.
+The filer stores file metadata in the shared postgres cluster via **pgbouncer**
+(`pgbouncer:6432` on `katisha-net`) in a dedicated `seaweed_metadata` database.
+File content lives in the `seaweed-volume` named volume.
 
 ---
 
