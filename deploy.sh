@@ -14,4 +14,8 @@ envsubst < config/filer.toml.template > config/filer.toml
 envsubst < config/s3.json.template   > config/s3.json
 
 # ─── Start services ───────────────────────────────────────────────────────────
+# Bring up all services. Force-recreate seaweed-filer so it always picks up
+# the freshly generated filer.toml — docker compose up -d alone won't restart
+# it when only the file content changes (the mount path stays the same).
+docker compose up -d --force-recreate seaweed-filer
 docker compose up -d
