@@ -1,5 +1,6 @@
 .env
 actions.env
+docker-compose.override.yml
 
 # Generated at deploy time from *.template files — never commit
 config/filer.toml
