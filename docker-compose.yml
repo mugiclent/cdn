@@ -34,11 +34,11 @@ services:
     networks:
       - katisha-net
     healthcheck:
-      test: ["CMD-SHELL", "test -S /tmp/seaweedfs-filer-8888.sock"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:8888/"]
       interval: 10s
-      timeout: 3s
+      timeout: 5s
       retries: 6
-      start_period: 15s
+      start_period: 30s
 
   # Named 'cdn' to match the nginx upstream: proxy_pass http://cdn:8333
   cdn:
@@ -54,9 +54,9 @@ services:
     networks:
       - katisha-net
     healthcheck:
-      test: ["CMD-SHELL", "test -S /tmp/seaweedfs-s3-8333.sock"]
+      test: ["CMD-SHELL", "curl -s http://localhost:8333/ > /dev/null"]
       interval: 10s
-      timeout: 3s
+      timeout: 5s
       retries: 6
       start_period: 15s
 
