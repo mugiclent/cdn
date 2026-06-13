@@ -72,18 +72,21 @@ services:
       AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
       AWS_DEFAULT_REGION:    us-east-1
       S3_BUCKET:             ${S3_BUCKET}
+      S3_PRIVATE_BUCKET:     ${S3_PRIVATE_BUCKET:-katisha-private}
     volumes:
       - ./config/cors.json:/work/cors.json:ro
     entrypoint: /bin/sh
     command:
       - -c
       - |
-        aws --endpoint-url "http://cdn:8333" s3api head-bucket --bucket "$S3_BUCKET" 2>/dev/null || \
-          aws --endpoint-url "http://cdn:8333" s3api create-bucket --bucket "$S3_BUCKET"
-        aws --endpoint-url "http://cdn:8333" s3api put-bucket-cors \
-          --bucket "$S3_BUCKET" \
-          --cors-configuration file:///work/cors.json
-        echo "Bucket '$S3_BUCKET' ready with CORS applied."
+        for b in "$$S3_BUCKET" "$$S3_PRIVATE_BUCKET"; do
+          aws --endpoint-url "http://cdn:8333" s3api head-bucket --bucket "$$b" 2>/dev/null || \
+            aws --endpoint-url "http://cdn:8333" s3api create-bucket --bucket "$$b"
+          aws --endpoint-url "http://cdn:8333" s3api put-bucket-cors \
+            --bucket "$$b" \
+            --cors-configuration file:///work/cors.json
+          echo "Bucket '$$b' ready with CORS applied."
+        done
     restart: "no"
     networks:
       - katisha-net

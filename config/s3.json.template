@@ -7,6 +7,19 @@
       ]
     },
     {
+      "name": "private",
+      "credentials": [
+        {
+          "accessKey": "${S3_PRIVATE_ACCESS_KEY}",
+          "secretKey": "${S3_PRIVATE_SECRET_KEY}"
+        }
+      ],
+      "actions": [
+        "Read:${S3_PRIVATE_BUCKET}",
+        "Write:${S3_PRIVATE_BUCKET}"
+      ]
+    },
+    {
       "name": "admin",
       "credentials": [
         {
